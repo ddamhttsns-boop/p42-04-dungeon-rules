@@ -75,6 +75,11 @@ public class Game
         for (int i = 0; i < Monsters.Length; i++)
         {
             Monster monster = Monsters[i];
+            
+            // Пропускаем мёртвых монстров, чтобы они не наносили урон
+            if (!monster.IsAlive)
+                continue;
+
             if (!IsNextToPlayer(monster))
                 continue;
 
