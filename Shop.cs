@@ -29,10 +29,13 @@ public class Shop
         if (item == null)
             return "У торговца нет товара с номером " + number + ".";
 
+        // Проверяем, есть ли место в сумке перед списанием золота
+        if (player.Bag.IsFull) // или проверьте по методу добавления/наличию места
+            return "В сумке нет места.";
+
         if (!player.SpendGold(item.Price))
             return "Не хватает золота: нужно " + item.Price + ", у вас " + player.Gold + ".";
 
         player.Bag.Add(item);
         return "Вы купили: " + item.Name + " за " + item.Price + " зол.";
     }
-}

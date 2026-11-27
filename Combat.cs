@@ -19,10 +19,13 @@ public static class Combat
     {
         int damage = Damage(player.Attack, monster.Armor);
         monster.TakeDamage(damage);
-        player.AddGold(monster.Reward);
 
+        // Проверяем, погиб ли монстр от этого удара
         if (!monster.IsAlive)
+        {
+            player.AddGold(monster.Reward);
             return "Вы убили: " + monster.Name + ". Награда: " + monster.Reward + " зол.";
+        }
 
         return "Вы ударили: " + monster.Name + " (-" + damage + "), у него осталось " + monster.Health + " HP.";
     }
@@ -34,4 +37,4 @@ public static class Combat
         player.TakeDamage(damage);
         return monster.Name + " бьёт вас (-" + damage + ").";
     }
-}
+} // <--- Вот эта закрывающая скобка для класса обязательно должна быть в самом конце файла!
