@@ -20,7 +20,7 @@ public static class Combat
         int damage = Damage(player.Attack, monster.Armor);
         monster.TakeDamage(damage);
 
-        // Проверяем, погиб ли монстр от этого удара
+        // Проверяем, погиб ли монстр от этого удара (золото начисляется только здесь!)
         if (!monster.IsAlive)
         {
             player.AddGold(monster.Reward);
@@ -37,4 +37,4 @@ public static class Combat
         player.TakeDamage(damage);
         return monster.Name + " бьёт вас (-" + damage + ").";
     }
-} // <--- Вот эта закрывающая скобка для класса обязательно должна быть в самом конце файла!
+}
